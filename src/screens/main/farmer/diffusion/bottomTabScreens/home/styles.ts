@@ -1,0 +1,231 @@
+import {StyleSheet} from 'react-native';
+import {moderateScale, scale, verticalScale} from 'react-native-size-matters';
+import {COLORS, FONTS} from '../../../../../../themes';
+
+export const styles = StyleSheet.create({
+  headerContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    marginTop: 50,
+  },
+  container_1: {
+    width: '80%',
+  },
+  welcomeText: {
+    marginTop: 5,
+    lineHeight: 20,
+  },
+  container: {
+    alignItems: 'center',
+    // justifyContent: 'center',
+  },
+  bodyContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+    borderWidth: 1,
+    borderColor: COLORS.primary,
+    margin: 20,
+    borderRadius: 10,
+    backgroundColor: COLORS.orange_12,
+    width: '90%',
+  },
+  emptyDataContainer: {
+    width: '90%',
+    height: 200,
+    margin: 10,
+    borderRadius: 10,
+    backgroundColor: COLORS.white,
+    elevation: 10,
+    shadowColor: COLORS.black,
+    shadowOffset: {width: 0, height: 4},
+    shadowOpacity: 0.3,
+    shadowRadius: 10,
+  },
+  bodyContainer_1: {
+    alignItems: 'center',
+    backgroundColor: COLORS.white,
+  },
+  successContainer: {
+    alignItems: 'flex-start',
+    paddingHorizontal: 20,
+    paddingVertical: 15,
+    marginTop: 10,
+    borderRadius: 10,
+    backgroundColor: COLORS.green_12,
+    width: '90%',
+    flexDirection: 'row',
+  },
+  successimageGreenContainer: {
+    backgroundColor: COLORS.green_6,
+    borderRadius: 50,
+    borderWidth: 10,
+    borderColor: COLORS.green_5,
+    marginRight: 10,
+  },
+  successImage: {
+    height: 24,
+    width: 24,
+    margin: 3,
+  },
+  successMessage: {
+    alignSelf: 'center',
+    ...FONTS.txtStyleFuturaSemiBold(17, COLORS.green_16),
+  },
+  body: {
+    marginTop: 20,
+    marginBottom: 30,
+  },
+
+  shadowContainer: {
+    elevation: 10,
+    shadowColor: COLORS.black,
+    shadowOffset: {width: 0, height: 4},
+    shadowOpacity: 0.3,
+    shadowRadius: 10,
+  },
+  contentContainer: {
+    marginHorizontal: 15,
+    marginTop: 20,
+  },
+  cardTextContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginHorizontal: 20,
+    alignItems: 'center',
+  },
+  cardContainer: {
+    backgroundColor: COLORS.white,
+    paddingTop: 15,
+    marginTop: 20,
+    borderRadius: 15,
+    marginHorizontal: 15,
+  },
+  eventHeader: {
+    ...FONTS.txtStyleFuturaSemiBold(16, COLORS.gray_1),
+  },
+  seeAll: {
+    ...FONTS.txtStyleFuturaRegular(12, COLORS.primary),
+  },
+  resumeTrainingContainer: {
+    borderWidth: 1,
+    borderColor: COLORS.primary,
+    borderRadius: 10,
+    flexDirection: 'row',
+    marginHorizontal: 15,
+    marginBottom: 15,
+    marginTop: 10,
+    overflow: 'hidden',
+  },
+  moduleContainer: {
+    paddingVertical: 10,
+    backgroundColor: COLORS.yellow_3,
+  },
+  moduleText: {
+    ...FONTS.txtStyleFuturaSemiBold(10, COLORS.gray_1),
+    marginLeft: 15,
+    marginTop: 5,
+  },
+  type: {
+    ...FONTS.txtStyleFuturaMedium(19, COLORS.black_2),
+    marginLeft: 15,
+    marginTop: 10,
+    marginBottom: 15,
+    paddingRight: 5,
+  },
+  defaultContainer: {
+    paddingLeft: 25,
+  },
+  typeText: {
+    ...FONTS.txtStyleFuturaSemiBold(15, COLORS.black_2),
+    marginTop: 10,
+    marginBottom: 5,
+  },
+  trainingChapterAndLession: {
+    ...FONTS.txtStyleFuturaRegular(12, COLORS.gray_1),
+    marginBottom: 5,
+  },
+  orangeBottom: {
+    backgroundColor: COLORS.orange_5,
+    height: 10,
+    position: 'absolute',
+    bottom: 0,
+  },
+  headerTxt: {
+    ...FONTS.txtStyleFuturaSemiBold(17, COLORS.black),
+    marginLeft: moderateScale(20),
+    marginBottom: moderateScale(10),
+    fontWeight: '800',
+    marginTop: moderateScale(20),
+  },
+  formDetailsContainer: {
+    height: verticalScale(56),
+    borderWidth: scale(1),
+    borderColor: COLORS.primary,
+    borderRadius: scale(10),
+    overflow: 'hidden',
+    marginHorizontal: moderateScale(20),
+    marginBottom: moderateScale(15),
+  },
+  formDetailsContainer_1: {
+    flex: 1,
+    justifyContent: 'center',
+    marginLeft: moderateScale(15),
+  },
+  progressBar: {
+    backgroundColor: COLORS.orange_5,
+    height: verticalScale(9),
+    width: '80%',
+  },
+  indicator: {
+    marginHorizontal: 17,
+    justifyContent: 'center',
+    height: 60,
+    elevation: 10,
+    shadowColor: COLORS.black,
+    shadowOffset: {width: 0, height: 4},
+    shadowOpacity: 0.3,
+    shadowRadius: 10,
+  },
+  trainingCardContainer: {
+    height: moderateScale(76),
+    borderRadius: scale(10),
+    borderWidth: scale(1),
+    borderColor: COLORS.orange_5,
+    flexDirection: 'row',
+    marginBottom: moderateScale(15),
+    marginHorizontal: 15,
+    marginTop: 10,
+  },
+  percentage: {
+    backgroundColor: COLORS.orange_5,
+    height: 10,
+    position: 'absolute',
+    bottom: 0,
+    borderBottomLeftRadius: scale(10),
+  },
+  imgContainer: {
+    width: scale(99),
+  },
+  imageStyle: {
+    width: '100%',
+    height: '100%',
+    borderTopLeftRadius: scale(10),
+    borderBottomLeftRadius: scale(10),
+  },
+  detailsContainer: {
+    flex: 1,
+    marginHorizontal: moderateScale(10),
+  },
+  title: {
+    ...FONTS.txtStyleFuturaSemiBold(15, COLORS.black_3),
+    marginVertical: moderateScale(8),
+  },
+  detailsContainer_1: {flexDirection: 'row', justifyContent: 'space-between'},
+  space: {gap: scale(6)},
+  labelStyle: FONTS.txtStyleFuturaRegular(12, COLORS.gray_7),
+  titleStyle: {
+    ...FONTS.txtStyleFuturaSemiBold(22, COLORS.white),
+  },
+});

@@ -1,0 +1,150 @@
+// core
+import React, {useCallback, useEffect, useState} from 'react';
+import {ActivityIndicator, FlatList, View} from 'react-native';
+
+// styles and themes
+import {COLORS} from '../../../../../../themes';
+import {styles} from './styles';
+
+// navigation
+import {useFocusEffect} from '@react-navigation/native';
+
+// redux
+import {useAppDispatch} from '../../../../../../redux/hooks';
+import {getCCEventListRequest} from '../../../../../../redux/slices/main/fieldOfficer/cc/eventModuleSlice';
+
+// custom components
+import CCEventCard from '../../../../../../components/ccEventCard';
+import {EmptyComponent} from '../../../../../../components/flatlistEmptyComponents';
+
+interface CcOngoingProps {
+  searchText: string;
+  eventList: any[];
+  setEventLists: React.Dispatch<React.SetStateAction<any>>;
+  setNoOfItems: any;
+  moreOptionVisible: string | null;
+  setMoreOptionVisible: React.Dispatch<React.SetStateAction<string | null>>;
+}
+
+const CCOngoing: React.FC<CcOngoingProps> = ({
+  searchText,
+  eventList,
+  setEventLists,
+  setNoOfItems,
+  moreOptionVisible,
+  setMoreOptionVisible,
+}) => {
+  const dispatch = useAppDispatch();
+
+  // states
+  const [page, setPage] = useState(1);
+  const [bottomLoader, setBottomLoader] = useState(false);
+  const [hasMore, setHasMore] = useState(true);
+
+  const loadMore = () => {
+    if (!bottomLoader && hasMore) {
+      setPage(prev => prev + 1);
+    }
+  };
+
+  const getEventList = async (targetPage = 1, isFresh = false) => {
+    if (bottomLoader || (!hasMore && !isFresh)) return;
+
+    setBottomLoader(true);
+
+    const payload = {
+      search: searchText,
+      status: 'ongoing',
+      page: targetPage,
+    };
+    dispatch(
+      getCCEventListRequest({
+        data: payload,
+        async callBack(response: any) {
+          const newData =
+            Array.isArray(response?.data) && response?.data?.length > 0
+              ? response?.data
+              : [];
+          const meta = response?.meta;
+
+          setNoOfItems((prev: any) => ({...prev, ongoing: meta?.itemCount}));
+          setHasMore(meta?.hasNextPage ?? false);
+          setEventLists((prev: any) => ({
+            ...prev,
+            ongoing: targetPage === 1 ? newData : [...prev.ongoing, ...newData],
+          }));
+        },
+        async errCallBack(error: any) {
+          setHasMore(false);
+          setBottomLoader(false);
+        },
+      }),
+    ).finally(() => {
+      setBottomLoader(false);
+    });
+  };
+
+  const renderItem = ({item}: any) => {
+    return (
+      <CCEventCard
+        item={item}
+        moreOptionVisible={moreOptionVisible}
+        setMoreOptionVisible={setMoreOptionVisible}
+        setEventLists={setEventLists}
+        setNoOfItems={setNoOfItems}
+        tab={'ongoing'}
+      />
+    );
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      setPage(1);
+      setHasMore(true);
+      setEventLists((prev: any) => ({
+        ...prev,
+        ongoing: [],
+      }));
+      getEventList(1, true);
+    }, []),
+  );
+
+  useEffect(() => {
+    const delayDebounce = setTimeout(() => {
+      setPage(1);
+      setHasMore(true);
+      setEventLists((prev: any) => ({
+        ...prev,
+        ongoing: [],
+      }));
+      getEventList(1, true); // fetch new search result
+    }, 500);
+
+    return () => clearTimeout(delayDebounce);
+  }, [searchText]);
+
+  useEffect(() => {
+    if (page !== 1) getEventList(page);
+  }, [page]);
+
+  return (
+    <View style={styles.container}>
+      <FlatList
+        contentContainerStyle={styles.contentContainer}
+        data={eventList}
+        renderItem={renderItem}
+        keyExtractor={item => item.id}
+        onEndReached={loadMore}
+        onEndReachedThreshold={0.5}
+        ListEmptyComponent={<EmptyComponent bottomLoader={bottomLoader} />}
+        ListFooterComponent={
+          bottomLoader ? (
+            <ActivityIndicator size="small" color={COLORS.primary} />
+          ) : null
+        }
+      />
+    </View>
+  );
+};
+
+export default CCOngoing;

@@ -1,0 +1,182 @@
+import {StyleSheet} from 'react-native';
+import {
+  moderateScale,
+  moderateVerticalScale,
+  scale,
+  verticalScale,
+} from 'react-native-size-matters';
+import {COLORS, FONTS} from '../../../../../themes';
+
+// styles and themes
+
+export const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    margin: moderateScale(16),
+    gap: verticalScale(16),
+  },
+  listItemContainer: {
+    flexDirection: 'row',
+    marginTop: moderateScale(15),
+    paddingHorizontal: moderateScale(15),
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: COLORS.primary,
+    padding: moderateScale(15),
+    borderRadius: moderateScale(10),
+  },
+  farmerDetails: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    // gap: scale(10),
+  },
+  farmerStatus: {
+    ...FONTS.txtStyleFuturaRegular(12, COLORS.black_3),
+    // padding: moderateScale(5),
+    // borderRadius: moderateScale(5),
+  },
+  farmerImage: {
+    width: scale(36),
+    height: moderateVerticalScale(36),
+    borderRadius: scale(50),
+  },
+  farmerDetailsContainer: {
+    marginLeft: moderateScale(10),
+    gap: scale(5),
+  },
+  letterStyle: {
+    backgroundColor: COLORS.red_11,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  letterTxt: FONTS.txtStyleFuturaMedium(15, COLORS.black),
+  farmerName: FONTS.txtStyleFuturaSemiBold(16, COLORS.black_3),
+  farmerId: FONTS.txtStyleFuturaRegular(14, COLORS.gray_6),
+  farmerStatusContainer: {
+    paddingHorizontal: moderateScale(10),
+    paddingVertical: moderateScale(4),
+  },
+  formDetailsContainer: {
+    borderWidth: scale(1),
+    borderColor: COLORS.primary,
+    borderRadius: scale(10),
+    overflow: 'hidden',
+    // marginHorizontal: moderateScale(20),
+    // marginBottom: moderateScale(15),
+  },
+  progressBar: {
+    backgroundColor: COLORS.orange_5,
+    height: verticalScale(9),
+    width: '80%',
+  },
+  formDetailsContainer_1: {
+    flex: 1,
+    justifyContent: 'center',
+    marginLeft: moderateScale(15),
+  },
+  formDetailsContainer_1_2: {
+    flex: 1,
+    // justifyContent: 'center',
+    marginHorizontal: moderateScale(15),
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingTop: moderateScale(10),
+    // width: '100%',
+    // height: verticalScale(60),
+  },
+  addNewDataContainer: {
+    paddingHorizontal: moderateScale(15),
+    paddingVertical: moderateScale(5),
+    borderWidth: 1,
+    borderRadius: moderateScale(5),
+    borderColor: COLORS.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  line: {
+    width: '90%',
+    height: 1,
+    backgroundColor: COLORS.gray_9,
+    marginVertical: moderateScale(10),
+    // marginHarizontal: moderateScale(15),
+  },
+  chemicalDetailsContainer: {
+    flex: 1,
+    // justifyContent: 'center',
+    marginHorizontal: moderateScale(15),
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingBottom: moderateScale(15),
+  },
+  viewText: {
+    ...FONTS.txtStyleFuturaMedium(15, COLORS.primary),
+  },
+  headerActiveButton: {
+    backgroundColor: COLORS.primary,
+    borderRadius: scale(4),
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 7,
+    paddingHorizontal: 15,
+  },
+  headerInActiveButton: {
+    backgroundColor: COLORS.white,
+    borderRadius: scale(4),
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 7,
+    paddingHorizontal: 15,
+    borderColor: COLORS.primary,
+    borderWidth: 1,
+  },
+  buttonsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: scale(10),
+  },
+  addAnotherDocumentButton: {
+    alignSelf: 'flex-start',
+    height: moderateScale(40),
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderColor: COLORS.primary,
+    borderWidth: 1,
+    borderRadius: moderateScale(6),
+    gap: moderateScale(12),
+    flexDirection: 'row',
+    paddingHorizontal: moderateScale(12),
+    marginTop: 10,
+  },
+
+  // upload modal
+  header: {
+    textAlign: 'center',
+    marginBottom: moderateScale(15),
+    ...FONTS.txtStyleFuturaSemiBold(14, COLORS.black_1),
+  },
+  uploadContainer_1: {
+    padding: moderateScale(20),
+    borderRadius: scale(4),
+    borderWidth: scale(1),
+    borderStyle: 'dashed',
+    borderColor: '#0885864D',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: scale(8),
+    marginVertical: moderateScale(10),
+  },
+  chooseFile: {
+    fontWeight: '700',
+    ...FONTS.txtStyleFuturaMedium(16, COLORS.black_4),
+  },
+  supportFormat: FONTS.txtStyleFuturaMedium(12, COLORS.gray_2),
+  uploadButton: {marginTop: moderateScale(15)},
+  supportingDocumentsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+});
